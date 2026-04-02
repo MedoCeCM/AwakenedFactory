@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Awakened Factory | Software Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="bg.jpg" href="bg.jpg">
+    <style>
+        /* ========== ORIGINAL MAIN PAGE STYLES (لم يتم التغيير فيها) ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Dynamic Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(125deg, #0a0a0a 0%, #1a0033 50%, #0a2a1a 100%);
+        }
+
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: floatGlow 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .orb1 {
+            width: 500px;
+            height: 500px;
+            background: #ff3366;
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .orb2 {
+            width: 600px;
+            height: 600px;
+            background: #33ff66;
+            bottom: -300px;
+            right: -200px;
+            animation-delay: -5s;
+        }
+
+        .orb3 {
+            width: 400px;
+            height: 400px;
+            background: #3366ff;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -10s;
+        }
+
+        @keyframes floatGlow {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            33% { transform: translate(100px, -100px) scale(1.2); opacity: 0.5; }
+            66% { transform: translate(-100px, 100px) scale(0.8); opacity: 0.4; }
+        }
+
+        /* Canvas for particles */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Hero Section with Logo */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        /* Logo Container */
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+
+        .main-logo {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #ff3366, #ff6b3d, #ffcc33);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            animation: logoPulse 3s ease-in-out infinite, logoRotate 10s linear infinite;
+            box-shadow: 0 0 60px rgba(255, 51, 102, 0.5), inset 0 0 30px rgba(255,255,255,0.3);
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(255, 51, 102, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 80px rgba(255, 51, 102, 0.8); }
+        }
+
+        @keyframes logoRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo-inner {
+            width: 160px;
+            height: 160px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: logoInnerPulse 3s ease-in-out infinite reverse;
+        }
+
+        @keyframes logoInnerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(0.98); }
+        }
+
+        .logo-text {
+            font-size: 48px;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(45deg, #ff3366, #ff6b3d, #ffcc33);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 4px;
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            color: #ffcc33;
+            letter-spacing: 2px;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .company-name {
+            font-size: 3.5rem;
+            font-weight: 800;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(45deg, #ff3366, #ff6b3d, #ffcc33, #ff3366);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease infinite, textFloat 3s ease-in-out infinite;
+            letter-spacing: 8px;
+            margin-top: 20px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.7);
+            letter-spacing: 3px;
+            margin-top: 15px;
+        }
+
+        /* Social Media Section */
+        .social-container {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 40px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .section-title i {
+            color: #ff3366;
+            margin-right: 10px;
+        }
+
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .social-card {
+            position: relative;
+            width: 200px;
+            height: 80px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .social-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            transition: all 0.4s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .social-card:hover .social-card-inner {
+            transform: translateY(-10px) rotateX(10deg);
+        }
+
+        .social-icon {
+            font-size: 38px;
+            margin-right: 15px;
+        }
+
+        .social-info h3 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .social-info p {
+            font-size: 10px;
+            color: #666;
+        }
+
+        /* Individual Card Colors */
+        .social-card[data-platform="facebook"]:hover .social-card-inner { background: #1877f2; }
+        .social-card[data-platform="facebook"]:hover .social-icon,
+        .social-card[data-platform="facebook"]:hover .social-info h3,
+        .social-card[data-platform="facebook"]:hover .social-info p { color: #fff; }
+
+        .social-card[data-platform="twitter"]:hover .social-card-inner { background: #1da1f2; }
+        .social-card[data-platform="twitter"]:hover .social-icon,
+        .social-card[data-platform="twitter"]:hover .social-info h3,
+        .social-card[data-platform="twitter"]:hover .social-info p { color: #fff; }
+
+        .social-card[data-platform="instagram"]:hover .social-card-inner { background: linear-gradient(45deg, #f09433, #d62976, #962fbf); }
+        .social-card[data-platform="instagram"]:hover .social-icon,
+        .social-card[data-platform="instagram"]:hover .social-info h3,
+        .social-card[data-platform="instagram"]:hover .social-info p { color: #fff; }
+
+        .social-card[data-platform="linkedin"]:hover .social-card-inner { background: #0077b5; }
+        .social-card[data-platform="linkedin"]:hover .social-icon,
+        .social-card[data-platform="linkedin"]:hover .social-info h3,
+        .social-card[data-platform="linkedin"]:hover .social-info p { color: #fff; }
+
+        .social-card[data-platform="youtube"]:hover .social-card-inner { background: #ff0000; }
+        .social-card[data-platform="youtube"]:hover .social-icon,
+        .social-card[data-platform="youtube"]:hover .social-info h3,
+        .social-card[data-platform="youtube"]:hover .social-info p { color: #fff; }
+
+        /* Software Section - 10 Programs */
+        .software-section {
+            margin: 60px 0;
+        }
+
+        .software-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .software-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s;
+            border: 1px solid rgba(255,255,255,0.1);
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .software-card:nth-child(1) { animation-delay: 0.1s; }
+        .software-card:nth-child(2) { animation-delay: 0.15s; }
+        .software-card:nth-child(3) { animation-delay: 0.2s; }
+        .software-card:nth-child(4) { animation-delay: 0.25s; }
+        .software-card:nth-child(5) { animation-delay: 0.3s; }
+        .software-card:nth-child(6) { animation-delay: 0.35s; }
+        .software-card:nth-child(7) { animation-delay: 0.4s; }
+        .software-card:nth-child(8) { animation-delay: 0.45s; }
+        .software-card:nth-child(9) { animation-delay: 0.5s; }
+        .software-card:nth-child(10) { animation-delay: 0.55s; }
+
+        .software-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(255,51,102,0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .software-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .software-card h3 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .software-card p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .download-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: linear-gradient(45deg, #ff3366, #ff6b3d);
+            border-radius: 30px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255,51,102,0.4);
+        }
+
+        /* Program-specific icon colors on hover */
+        .software-card:hover .software-icon {
+            animation: none;
+            transform: scale(1.1);
+        }
+
+        /* Minecraft Section */
+        .minecraft-container {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .minecraft-card {
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+
+        .minecraft-card:hover {
+            transform: scale(1.05);
+        }
+
+        .minecraft-button {
+            background: linear-gradient(135deg, #2d5e2a, #1a3f18);
+            padding: 25px 50px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 2px solid #ffaa33;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .minecraft-icon-large {
+            font-size: 64px;
+            animation: swing 2s ease-in-out infinite;
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .minecraft-text-large h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 3px 3px 0 #2c5e2a;
+        }
+
+        .minecraft-text-large p {
+            color: #ffd966;
+        }
+
+        .download-badge {
+            background: #ffaa33;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            color: #1a3f18;
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.8rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .company-name {
+                font-size: 1.8rem;
+                letter-spacing: 4px;
+            }
+            
+            .main-logo {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .logo-inner {
+                width: 105px;
+                height: 105px;
+            }
+            
+            .logo-text {
+                font-size: 32px;
+            }
+            
+            .software-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 15px;
+            }
+            
+            .software-card {
+                padding: 15px;
+            }
+            
+            .software-icon {
+                font-size: 40px;
+            }
+            
+            .software-card h3 {
+                font-size: 1rem;
+            }
+            
+            .minecraft-button {
+                padding: 15px 30px;
+            }
+            
+            .minecraft-icon-large {
+                font-size: 40px;
+            }
+            
+            .minecraft-text-large h2 {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* ========== LOGIN OVERLAY STYLES (تُضاف فوق الصفحة الرئيسية) ========== */
+        @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #e9ebee;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Montserrat", sans-serif;
+            perspective: 1500px;
+            transition: all 0.5s ease;
+        }
+
+        .login-overlay.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .flip-container {
+            width: 95%;
+            max-width: 800px;
+            height: 500px;
+            position: relative;
+            border-radius: 20px;
+            box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.1), 0 10px 10px -10px rgba(0, 0, 0, 0.02);
+            transform-style: preserve-3d;
+        }
+
+        .flip-container > div {
+            position: absolute;
+            width: 50%;
+            min-width: 350px;
+            height: 100%;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-content {
+            width: 100%;
+            padding: 2em 4em;
+            text-align: center;
+        }
+
+        .login-content p {
+            font-size: 1.4em;
+        }
+
+        .login-form {
+            left: 0;
+            background: #fafafa;
+            border-radius: 20px 0 0 20px;
+        }
+
+        .login-form button {
+            border-radius: 0px;
+            width: 100%;
+        }
+
+        .register-form {
+            right: 0;
+            z-index: 1;
+            border-radius: 0 20px 20px 0;
+            background: #fafafa;
+        }
+
+        .register-form button {
+            border-radius: 0px;
+            width: 100%;
+        }
+
+        .flip-page {
+            right: 0;
+            color: white;
+            border-radius: 0 20px 20px 0;
+            transform-origin: left center;
+        }
+
+        .flip-page button {
+            border-color: #fff;
+            background: transparent;
+        }
+
+        .flip-page p {
+            margin: 2em auto;
+        }
+
+        .front {
+            background: linear-gradient(-25deg, #ffcf00 0%, #fc4f4f 100%) no-repeat 0 0/200%;
+            z-index: 3;
+        }
+
+        .back {
+            background: linear-gradient(135deg, #fc4f4f 0%, #ffcf00 100%) no-repeat 0 0/200%;
+            z-index: 2;
+        }
+
+        .login-overlay h1 {
+            font-weight: 700;
+            font-size: 3.5em;
+            text-align: center;
+        }
+
+        .login-overlay form input {
+            background: #eee;
+            border: none;
+            padding: 12px 15px;
+            margin: 8px 0;
+            width: 100%;
+            font-size: 1.4em;
+        }
+
+        .login-overlay span {
+            color: #333;
+            font-size: 1.4em;
+            display: inline-block;
+            margin: 15px auto;
+            font-weight: 100;
+        }
+
+        .login-overlay span.remember {
+            float: left;
+            cursor: pointer;
+        }
+
+        .login-overlay span.remember::before {
+            content: "";
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            border: 2px solid #999;
+            vertical-align: top;
+            margin-right: 4px;
+        }
+
+        .login-overlay span.remember.checked::before {
+            background: #ff4b2b;
+            border-color: #ff4b2b;
+            content: "✓";
+            color: white;
+            font-size: 12px;
+            line-height: 1em;
+            text-align: center;
+        }
+
+        .login-overlay span.forget {
+            float: right;
+            cursor: pointer;
+            color: #ff4b2b;
+        }
+
+        .login-overlay span.clearfix {
+            clear: both;
+            display: table;
+        }
+
+        .login-overlay span.loginwith {
+            display: block;
+            width: 100%;
+            margin-top: 1em;
+            white-space: nowrap;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-overlay span.loginwith::before {
+            content: "";
+            display: inline-block;
+            width: 42%;
+            height: 1px;
+            background: #aaa;
+            vertical-align: middle;
+            margin-right: 5%;
+        }
+
+        .login-overlay span.loginwith::after {
+            content: "";
+            display: inline-block;
+            width: 45%;
+            height: 1px;
+            background: #aaa;
+            vertical-align: middle;
+            margin-left: 5%;
+        }
+
+        .login-overlay button {
+            display: block;
+            margin: 1em auto;
+            border-radius: 40px;
+            border: 1px solid #ff4b2b;
+            background: #ff4b2b;
+            color: #fff;
+            font-size: 1.5em;
+            font-weight: bold;
+            padding: 0.8em 2em;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: transform 80ms ease-in;
+            cursor: pointer;
+        }
+
+        .login-overlay button:active {
+            transform: scale(0.95);
+        }
+
+        .user-icon, .bracket-icon {
+            font-size: 25px;
+        }
+
+        /* Flip animations */
+        .active .front {
+            animation: rot-front 0.6s ease-in-out normal forwards;
+        }
+        .active .back {
+            animation: rot-back 0.6s ease-in-out normal forwards;
+        }
+        .close .front {
+            animation: close-rot-front 0.6s ease-in-out normal forwards;
+        }
+        .close .back {
+            animation: close-rot-back 0.6s ease-in-out normal forwards;
+        }
+
+        @keyframes rot-front {
+            from { transform: translateZ(2px) rotateY(0deg); }
+            to { transform: translateZ(1px) rotateY(-180deg); }
+        }
+        @keyframes close-rot-front {
+            from { transform: translateZ(1px) rotateY(-180deg); }
+            to { transform: translateZ(2px) rotateY(0deg); }
+        }
+        @keyframes rot-back {
+            from { transform: translateZ(1px) rotateY(0deg); }
+            to { transform: translateZ(2px) rotateY(-180deg); }
+        }
+        @keyframes close-rot-back {
+            from { transform: translateZ(2px) rotateY(-180deg); }
+            to { transform: translateZ(1px) rotateY(0deg); }
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #28a745;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            z-index: 2100;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+        }
+
+        .logout-btn-main {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #ff3366, #ff6b3d);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 100;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.3s;
+        }
+
+        .logout-btn-main:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<!-- الصفحة الرئيسية الأصلية (لم يتم التغيير فيها نهائياً) -->
+<div class="bg-animation"></div>
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+<div class="glow-orb orb3"></div>
+<canvas id="particleCanvas"></canvas>
+
+<!-- زر تسجيل الخروج (يظهر فقط بعد تسجيل الدخول) -->
+<button class="logout-btn-main" id="logoutBtn" style="display: none;">🚪 تسجيل خروج</button>
+
+<div class="container">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="logo-container">
+            <div class="main-logo">
+                <div class="logo-inner">
+                    <div class="logo-text">AF</div>
+                    <div class="logo-sub">EST.2024</div>
+                </div>
+            </div>
+        </div>
+        <h1 class="company-name">AWAKENED FACTORY</h1>
+        <p class="tagline">✦ WHERE IDEAS COME TO LIFE ✦</p>
+        <p class="tagline" style="font-size: 0.9rem; margin-top: 10px;">Software • Innovation • Creativity</p>
+    </div>
+
+    <!-- Social Media Section -->
+    <div class="social-container">
+        <div class="section-title">
+            <i class="fas fa-share-alt"></i> CONNECT WITH US
+        </div>
+        <div class="social-grid">
+            <div class="social-card" data-platform="facebook" onclick="window.open('https://www.facebook.com', '_blank')">
+                <div class="social-card-inner">
+                    <i class="fab fa-facebook-f social-icon"></i>
+                    <div class="social-info">
+                        <h3>Facebook</h3>
+                        <p>Follow us</p>
+                    </div>
+                </div>
+            </div>
+            <div class="social-card" data-platform="twitter" onclick="window.open('https://www.twitter.com', '_blank')">
+                <div class="social-card-inner">
+                    <i class="fab fa-twitter social-icon"></i>
+                    <div class="social-info">
+                        <h3>Twitter</h3>
+                        <p>Latest updates</p>
+                    </div>
+                </div>
+            </div>
+            <div class="social-card" data-platform="instagram" onclick="window.open('https://www.instagram.com', '_blank')">
+                <div class="social-card-inner">
+                    <i class="fab fa-instagram social-icon"></i>
+                    <div class="social-info">
+                        <h3>Instagram</h3>
+                        <p>Visual stories</p>
+                    </div>
+                </div>
+            </div>
+            <div class="social-card" data-platform="linkedin" onclick="window.open('https://www.linkedin.com', '_blank')">
+                <div class="social-card-inner">
+                    <i class="fab fa-linkedin-in social-icon"></i>
+                    <div class="social-info">
+                        <h3>LinkedIn</h3>
+                        <p>Network</p>
+                    </div>
+                </div>
+            </div>
+            <div class="social-card" data-platform="youtube" onclick="window.open('https://www.youtube.com', '_blank')">
+                <div class="social-card-inner">
+                    <i class="fab fa-youtube social-icon"></i>
+                    <div class="social-info">
+                        <h3>YouTube</h3>
+                        <p>Subscribe</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10 Software Programs Section -->
+    <div class="software-section">
+        <div class="section-title">
+            <i class="fas fa-download"></i> OUR SOFTWARE
+        </div>
+        <div class="software-grid">
+            <div class="software-card" onclick="window.open('https://www.videolan.org/', '_blank')">
+                <i class="fas fa-video software-icon"></i>
+                <h3>AF Video Pro</h3>
+                <p>Professional video editing software with AI-powered tools</p>
+                <button class="download-btn">Download</button>
+            </div>
+            <div class="software-card" onclick="window.open('https://www.tableau.com/', '_blank')">
+                <i class="fas fa-chart-line software-icon"></i>
+                <h3>AF Data Analyzer</h3>
+                <p>Advanced data visualization and analytics platform</p>
+                <button class="download-btn">Download</button>
+            </div>
+            <div class="software-card" onclick="window.open('https://protonvpn.com/', '_blank')">
+                <i class="fas fa-shield-alt software-icon"></i>
+                <h3>AF Secure VPN</h3>
+                <p>Ultra-fast VPN with military-grade encryption</p>
+                <button class="download-btn">Download</button>
+            </div>
+            <div class="software-card" onclick="window.open('https://www.dropbox.com/', '_blank')">
+                <i class="fas fa-cloud-upload-alt software-icon"></i>
+                <h3>AF Cloud Sync</h3>
+                <p>Seamless cloud backup and synchronization tool</p>
+                <button class="download-btn">Download</button>
+            </div>
+            <div class="software-card" onclick="window.open('https://www.figma.com/', '_blank')">
+                <i class="fas fa-paint-brush software-icon"></i>
+                <h3>AF Design Studio</h3>
+                <p>Professional graphic design software for creators</p>
+                <button class="download-btn">Download</button>
+            </div>
+            <div class="software-card" onclick="window.open('https://www.ccleaner.com/', '_blank')">
+                <i class="fas fa-tachometer-alt software-icon"></i>
+                <h3>AF System Cleaner</h3>
+                <p>Optimize and clean your PC for maximum performance</p>
+                <button class="download-btn">Download</button>
+            </div>
+            <div class="software-card" onclick="window.open('https://www.audacityteam.org/', '_blank')">
+                <i class="fas fa-music software-icon"></i>
+                <h3>AF Audio Studio</h3>
+                <p>Professional audio editing and music production suite</p>
+                <button class="download-btn">Download</button>
+            </div>
+            <div class="software-card" onclick="window.open('https://bitwarden.com/', '_blank')">
+                <i class="fas fa-lock software-icon"></i>
+                <h3>AF Password Manager</h3>
+                <p>Secure password manager with biometric authentication</p>
+                <button class="download-btn">Download</button>
+            </div>
+            <div class="software-card" onclick="window.open('https://www.adobe.com/acrobat.html', '_blank')">
+                <i class="fas fa-file-alt software-icon"></i>
+                <h3>AF PDF Suite</h3>
+                <p>Complete PDF editing, conversion, and management tool</p>
+                <button class="download-btn">Download</button>
+            </div>
+            <div class="software-card" onclick="window.open('https://www.razer.com/cortex', '_blank')">
+                <i class="fas fa-gamepad software-icon"></i>
+                <h3>AF Game Booster</h3>
+                <p>Optimize your PC for the ultimate gaming experience</p>
+                <button class="download-btn">Download</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minecraft Section -->
+    <div class="minecraft-container">
+        <div class="minecraft-card" onclick="window.open('https://freesmlauncher.org/downloads', '_blank')">
+            <div class="minecraft-button">
+                <i class="fas fa-cube minecraft-icon-large"></i>
+                <div class="minecraft-text-large">
+                    <h2>MINECRAFT</h2>
+                    <p>Free SM Launcher</p>
+                    <span class="download-badge"><i class="fas fa-download"></i> Download Now</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2024 Awakened Factory. All rights reserved.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">
+            <i class="fas fa-code"></i> 10+ Premium Software | 
+            <i class="fas fa-rocket"></i> Innovation at its finest
+        </p>
+    </div>
+</div>
+
+<!-- شاشة تسجيل الدخول والتسجيل (تظهر فوق الصفحة الرئيسية) -->
+<div class="login-overlay" id="loginOverlay">
+    <div class="flip-container" id="flipContainer">
+        <!-- Login -->
+        <div class="login-form">
+            <div class="login-content">
+                <h1>Log In</h1>
+                <form id="loginFormMain">
+                    <input type="email" id="loginEmail" placeholder="email" required>
+                    <input type="password" id="loginPassword" placeholder="password" required>
+                    <span class="remember" id="rememberCheck">Remember me</span>
+                    <span class="forget" onclick="alert('للتواصل مع الدعم: support@awakenedfactory.com')">Forgot Password</span>
+                    <span class="clearfix"></span>
+                    <button type="submit">Log In</button>
+                </form>
+                <span class="loginwith">Or Connect with</span>
+                <div style="margin: 10px 0;">
+                    <i class="fa-brands fa-facebook-f" style="margin: 0 8px; font-size: 20px; cursor: pointer;"></i>
+                    <i class="fa-brands fa-twitter" style="margin: 0 8px; font-size: 20px; cursor: pointer;"></i>
+                    <i class="fa-brands fa-github" style="margin: 0 8px; font-size: 20px; cursor: pointer;"></i>
+                    <i class="fa-brands fa-linkedin-in" style="margin: 0 8px; font-size: 20px; cursor: pointer;"></i>
+                </div>
+                <span class="copy">&copy 2026</span>
+            </div>
+        </div>
+
+        <!-- Front Page -->
+        <div class="flip-page front">
+            <div class="login-content">
+                <i class="fa-solid fa-user-plus user-icon"></i>
+                <h1>Hello, friend</h1>
+                <p>Enter your personal details and start journey with us</p>
+                <button id="showRegisterBtn">Register <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Back Page -->
+        <div class="flip-page back">
+            <div class="login-content">
+                <i class="fa-solid fa-right-to-bracket bracket-icon"></i>
+                <h1>Welcome Back!</h1>
+                <p>To keep connected with us please login with your personal info</p>
+                <button id="showLoginBtn"><i class="fa-solid fa-arrow-left"></i> Log In</button>
+            </div>
+        </div>
+
+        <!-- Register -->
+        <div class="register-form">
+            <div class="login-content">
+                <h1>Sign Up</h1>
+                <div style="margin: 10px 0;">
+                    <i class="fa-brands fa-facebook-f" style="margin: 0 8px; font-size: 20px; cursor: pointer;"></i>
+                    <i class="fa-brands fa-twitter" style="margin: 0 8px; font-size: 20px; cursor: pointer;"></i>
+                    <i class="fa-brands fa-github" style="margin: 0 8px; font-size: 20px; cursor: pointer;"></i>
+                    <i class="fa-brands fa-linkedin-in" style="margin: 0 8px; font-size: 20px; cursor: pointer;"></i>
+                </div>
+                <span class="loginwith">Or</span>
+                <form id="registerFormMain">
+                    <input type="text" id="regName" placeholder="name" required>
+                    <input type="email" id="regEmail" placeholder="email" required>
+                    <input type="password" id="regPassword" placeholder="password" required>
+                    <span class="remember" id="termsCheck">I accept terms</span>
+                    <span class="clearfix"></span>
+                    <button type="submit">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toastMessage" class="toast-msg"></div>
+
+<script>
+    // ========== نظام تسجيل الدخول والتسجيل ==========
+    
+    // عناصر الفلترة
+    const flipContainer = document.getElementById('flipContainer');
+    const showRegisterBtn = document.getElementById('showRegisterBtn');
+    const showLoginBtn = document.getElementById('showLoginBtn');
+    let isFlipped = false;
+
+    showRegisterBtn.addEventListener('click', () => {
+        if (!isFlipped) {
+            flipContainer.classList.add('active');
+            flipContainer.classList.remove('close');
+            isFlipped = true;
+        }
+    });
+
+    showLoginBtn.addEventListener('click', () => {
+        if (isFlipped) {
+            flipContainer.classList.add('close');
+            flipContainer.classList.remove('active');
+            isFlipped = false;
+        }
+    });
+
+    // عناصر التذكر والموافقة
+    const rememberSpan = document.getElementById('rememberCheck');
+    const termsSpan = document.getElementById('termsCheck');
+
+    rememberSpan.addEventListener('click', () => {
+        rememberSpan.classList.toggle('checked');
+    });
+
+    termsSpan.addEventListener('click', () => {
+        termsSpan.classList.toggle('checked');
+    });
+
+    // دالة عرض الإشعارات
+    function showToast(message, isError = false) {
+        const toast = document.getElementById('toastMessage');
+        toast.textContent = message;
+        toast.style.background = isError ? '#dc3545' : '#28a745';
+        toast.style.opacity = '1';
+        setTimeout(() => {
+            toast.style.opacity = '0';
+        }, 2500);
+    }
+
+    // حفظ المستخدمين
+    function saveUser(email, password, name) {
+        let users = JSON.parse(localStorage.getItem('awakened_users') || '[]');
+        const exists = users.find(u => u.email === email);
+        if (exists) return false;
+        users.push({ email, password, name, createdAt: new Date().toISOString() });
+        localStorage.setItem('awakened_users', JSON.stringify(users));
+        return true;
+    }
+
+    // البحث عن مستخدم
+    function findUser(email, password) {
+        let users = JSON.parse(localStorage.getItem('awakened_users') || '[]');
+        return users.find(u => u.email === email && u.password === password);
+    }
+
+    // تسجيل دخول
+    document.getElementById('loginFormMain').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const user = findUser(email, password);
+        
+        if (user) {
+            const sessionData = { email: user.email, name: user.name, loggedIn: true };
+            const rememberMe = rememberSpan.classList.contains('checked');
+            
+            if (rememberMe) {
+                localStorage.setItem('awakened_session', JSON.stringify(sessionData));
+            } else {
+                sessionStorage.setItem('awakened_session', JSON.stringify(sessionData));
+            }
+            
+            showToast(`مرحباً ${user.name}! جاري التوجيه...`);
+            
+            setTimeout(() => {
+                document.getElementById('loginOverlay').classList.add('hide');
+                document.getElementById('logoutBtn').style.display = 'block';
+            }, 800);
+        } else {
+            showToast('البريد الإلكتروني أو كلمة المرور غير صحيحة', true);
+        }
+    });
+
+    // تسجيل مستخدم جديد
+    document.getElementById('registerFormMain').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const password = document.getElementById('regPassword').value;
+        const termsOk = termsSpan.classList.contains('checked');
+        
+        if (!termsOk) {
+            showToast('يجب الموافقة على الشروط', true);
+            return;
+        }
+        
+        if (!name || !email || !password) {
+            showToast('جميع الحقول مطلوبة', true);
+            return;
+        }
+        
+        if (saveUser(email, password, name)) {
+            showToast('تم التسجيل بنجاح! يمكنك تسجيل الدخول الآن');
+            
+            // إعادة تعيين الحقول
+            document.getElementById('regName').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPassword').value = '';
+            termsSpan.classList.remove('checked');
+            
+            // الرجوع لشاشة تسجيل الدخول
+            if (isFlipped) {
+                flipContainer.classList.add('close');
+                flipContainer.classList.remove('active');
+                isFlipped = false;
+            }
+        } else {
+            showToast('البريد الإلكتروني مستخدم بالفعل', true);
+        }
+    });
+
+    // التحقق من وجود جلسة سابقة
+    function checkSession() {
+        let session = JSON.parse(localStorage.getItem('awakened_session'));
+        if (!session) session = JSON.parse(sessionStorage.getItem('awakened_session'));
+        
+        if (session && session.loggedIn) {
+            document.getElementById('loginOverlay').classList.add('hide');
+            document.getElementById('logoutBtn').style.display = 'block';
+        }
+    }
+
+    // تسجيل الخروج
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('awakened_session');
+        sessionStorage.removeItem('awakened_session');
+        document.getElementById('loginOverlay').classList.remove('hide');
+        document.getElementById('logoutBtn').style.display = 'none';
+        
+        // إعادة تعيين حقول الدخول
+        document.getElementById('loginEmail').value = '';
+        document.getElementById('loginPassword').value = '';
+        rememberSpan.classList.remove('checked');
+        
+        showToast('تم تسجيل الخروج بنجاح');
+    });
+
+    // ========== الجسيمات المتحركة للصفحة الرئيسية (نفس الكود الأصلي) ==========
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 3 + 1;
+            this.speedX = (Math.random() - 0.5) * 0.5;
+            this.speedY = (Math.random() - 0.5) * 0.5;
+            this.color = `hsl(${Math.random() * 60 + 300}, 70%, 60%)`;
+        }
+        
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if (this.x < 0) this.x = canvas.width;
+            if (this.x > canvas.width) this.x = 0;
+            if (this.y < 0) this.y = canvas.height;
+            if (this.y > canvas.height) this.y = 0;
+        }
+        
+        draw() {
+            ctx.fillStyle = this.color;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+    
+    const particles = [];
+    for (let i = 0; i < 100; i++) {
+        particles.push(new Particle());
+    }
+    
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(particle => {
+            particle.update();
+            particle.draw();
+        });
+        requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+    
+    // تأثيرات النقر على البطاقات
+    document.querySelectorAll('.social-card, .software-card').forEach(card => {
+        card.addEventListener('click', function(e) {
+            if (!e.target.classList.contains('download-btn')) {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            }
+        });
+    });
+    
+    // ظهور العناصر عند التمرير
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.social-container, .software-section, .minecraft-container').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'all 0.6s ease-out';
+        observer.observe(el);
+    });
+    
+    // بدء التحقق من الجلسة
+    checkSession();
+</script>
+</body>
+</html>
